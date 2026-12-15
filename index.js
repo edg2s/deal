@@ -21,7 +21,7 @@ function initApp() {
 		// eslint-disable-next-line security/detect-non-literal-fs-filename
 		fs.readFile( filename, 'utf8', ( readErr, source ) => {
 			if ( readErr ) {
-				next();
+				next( readErr.code === 'ENOENT' ? undefined : readErr );
 				return;
 			}
 			less.render( source, {
