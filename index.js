@@ -44,12 +44,11 @@ function initApp() {
 		res.render( 'index' );
 	} );
 
-	// eslint-disable-next-line prefer-regex-literals
-	app.get( new RegExp( '/game/(.*)' ), ( req, res ) => {
+	app.get( /^\/game\/([^/]+)$/, ( req, res ) => {
 		const roomName = req.params[ 0 ];
 
 		if ( roomName !== roomName.toLowerCase() ) {
-			res.redirect( '/game/' + roomName.toLowerCase() );
+			res.redirect( '/game/' + encodeURIComponent( roomName.toLowerCase() ) );
 			return;
 		}
 		res.render( 'game', { roomName: roomName } );
