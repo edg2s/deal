@@ -14,27 +14,41 @@ const
 function initApp() {
 	const app = express();
 
-	app.get( /^\/styles\/([a-z]+)\.css$/, ( req, res, next ) => {
-		const stylesDir = __dirname + '/static/styles';
-		const filename = stylesDir + '/' + req.params[ 0 ] + '.less';
-		// The route pattern allows only lowercase letters in the name.
-		// eslint-disable-next-line security/detect-non-literal-fs-filename
-		fs.readFile( filename, 'utf8', ( readErr, source ) => {
-			if ( readErr ) {
-				next( readErr.code === 'ENOENT' ? undefined : readErr );
+	const stylesDir = __dirname + '/static/styles';
+	// Compiled CSS by stylesheet name, with the mtime of its .less file.
+	const compiledStyles = new Map();
+
+	app.get( /^\/styles\/([a-z]+)\.css$/, async ( req, res, next ) => {
+		const name = req.params[ 0 ];
+		const filename = stylesDir + '/' + name + '.less';
+		let stats;
+		try {
+			// The route pattern allows only lowercase letters in the name.
+			// eslint-disable-next-line security/detect-non-literal-fs-filename
+			stats = await fs.promises.stat( filename );
+		} catch ( statErr ) {
+			if ( statErr.code === 'ENOENT' ) {
+				next();
 				return;
 			}
-			less.render( source, {
+			throw statErr;
+		}
+		let cached = compiledStyles.get( name );
+		if ( !cached || cached.mtimeMs !== stats.mtimeMs ) {
+			// eslint-disable-next-line security/detect-non-literal-fs-filename
+			const source = await fs.promises.readFile( filename, 'utf8' );
+			const output = await less.render( source, {
 				filename: filename,
 				// Map to the .less files, which express.static serves next to the .css URLs.
 				sourceMap: {
 					sourceMapFileInline: true,
 					sourceMapBasepath: stylesDir
 				}
-			} ).then( ( output ) => {
-				res.type( 'css' ).send( output.css );
-			}, next );
-		} );
+			} );
+			cached = { mtimeMs: stats.mtimeMs, css: output.css };
+			compiledStyles.set( name, cached );
+		}
+		res.type( 'css' ).send( cached.css );
 	} );
 
 	app.use( express.static( __dirname + '/static' ) );
