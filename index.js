@@ -54,6 +54,13 @@ function initApp() {
 		res.render( 'game', { roomName: roomName } );
 	} );
 
+	// Express calls an error handler only if it takes four arguments.
+	// eslint-disable-next-line no-unused-vars
+	app.use( ( err, req, res, next ) => {
+		console.error( err );
+		res.status( 500 ).type( 'text' ).send( 'Internal server error' );
+	} );
+
 	return app;
 }
 
