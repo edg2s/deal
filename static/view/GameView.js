@@ -45,12 +45,14 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 		this.model.connect( this, {
 			hand: 'onHand',
 			users: 'onUsers',
+			userOrder: 'updateUserOrder',
 			cards: 'onCards',
 			state: 'onState'
 		} );
 
 		this.$log = $( '<div>' ).addClass( 'game-log' );
 		this.$users = $( '<div>' ).addClass( 'game-users' );
+		this.$userOrder = $( '<ol>' ).addClass( 'game-userorder' );
 		this.played = new Cards.PlayedView( this );
 		this.played.on( 'cardAction', this.emit.bind( this, 'cardAction' ) );
 		this.hand = new Cards.CardList( 'hand', { classes: [ 'game-hand' ] } );
@@ -75,6 +77,7 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 						$( '<div>' ).addClass( 'game-username' ).append(
 							this.userNameInput.$element
 						),
+						this.$userOrder,
 						this.played.$element,
 						chatField.$element,
 						this.$log,
@@ -122,6 +125,18 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 			this.emit( 'command', 'chat', text );
 			this.chatInput.setValue( '' );
 		}
+	}
+
+	updateUserOrder() {
+		const currentUserId = localStorage.getItem( 'cards-userId' );
+		this.$userOrder
+			.empty()
+			// With two players the turns just alternate.
+			.toggleClass( 'oo-ui-element-hidden', this.model.userOrder.length < 3 )
+			.append( this.model.userOrder.map( ( userId ) => $( '<li>' )
+				.toggleClass( 'game-userorder-current', userId === currentUserId )
+				.text( this.model.users[ userId ] )
+			) );
 	}
 
 	log( message, type ) {
@@ -174,6 +189,8 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 
 	onUsers() {
 		this.updateButtons();
+		// Show new user names
+		this.updateUserOrder();
 
 		this.$users.empty();
 

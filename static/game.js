@@ -66,6 +66,10 @@
 			model.setUsers( users );
 		} );
 
+		socket.on( 'userOrder', ( userOrder ) => {
+			model.setUserOrder( userOrder );
+		} );
+
 		socket.on( 'cards', ( cards ) => {
 			model.setCards( cards );
 		} );

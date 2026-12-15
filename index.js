@@ -94,6 +94,10 @@ function createModel( context, roomName ) {
 		context.broadcoast( 'state', model.state );
 	} );
 
+	model.on( 'userOrder', () => {
+		context.broadcoast( 'userOrder', model.userOrder );
+	} );
+
 	model.on( 'log', ( message, type ) => {
 		context.broadcoast( 'log', message, type );
 	} );
@@ -140,6 +144,7 @@ function createServer( app ) {
 		model.emit( 'cards' );
 		model.emit( 'users' );
 		model.emit( 'state' );
+		model.emit( 'userOrder' );
 		context.emit( 'logMessages', model.logMessages );
 
 		socket.on( 'command', ( command, ...args ) => {

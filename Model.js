@@ -24,9 +24,11 @@ class Model {
 		};
 		this.state = 'init';
 		this.logMessages = [];
+		this.userOrder = [];
 		this.emit( 'cards' );
 		this.emit( 'users' );
 		this.emit( 'state' );
+		this.emit( 'userOrder' );
 	}
 
 	addUser( userId ) {
@@ -68,8 +70,13 @@ class Model {
 		if ( this.state === 'init' ) {
 			this.dealAll( 7 );
 			this.state = 'started';
+			this.userOrder = shuffle( Object.keys( this.users ) );
 			this.emit( 'state' );
-			this.log( '🎲 Random user order: ' + shuffle( Object.values( this.users ) ).join( ', ' ), 'game' );
+			this.emit( 'userOrder' );
+			// With two players the turns just alternate.
+			if ( this.userOrder.length >= 3 ) {
+				this.log( '🎲 Random user order: ' + this.userOrder.map( ( userId ) => this.users[ userId ] ).join( ', ' ), 'game' );
+			}
 		}
 	}
 
