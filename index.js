@@ -110,9 +110,10 @@ function createServer( app ) {
 		const model = models[ roomName ];
 
 		// Only send hidden cards to the user
-		model.on( 'cards', () => {
+		const sendHand = () => {
 			context.emit( 'hand', model.getHand( userId ).hidden );
-		} );
+		};
+		model.on( 'cards', sendHand );
 
 		// Initial broadcast
 		model.emit( 'cards' );
@@ -183,6 +184,7 @@ function createServer( app ) {
 
 		socket.on( 'disconnect', () => {
 			console.log( roomName + ': User ' + userId + ' disconnected' );
+			model.off( 'cards', sendHand );
 		} );
 	} );
 }
