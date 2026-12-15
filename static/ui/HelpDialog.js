@@ -7,6 +7,18 @@ Cards.HelpDialog = class HelpDialog extends OO.ui.ProcessDialog {
 
 		super.initialize( ...arguments );
 
+		this.$body.append( this.contentPanel.$element );
+	}
+
+	getSetupProcess( data ) {
+		return super.getSetupProcess( data ).next( () => {
+			this.drawCards();
+		} );
+	}
+
+	drawCards() {
+		this.contentPanel.$element.empty();
+
 		const types = {};
 		let count = 1;
 		let lastData, lastCard;
@@ -41,8 +53,6 @@ Cards.HelpDialog = class HelpDialog extends OO.ui.ProcessDialog {
 				types[ type ]
 			);
 		}
-
-		this.$body.append( this.contentPanel.$element );
 	}
 
 	getActionProcess( action ) {

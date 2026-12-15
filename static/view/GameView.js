@@ -8,6 +8,14 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 		this.draw5Button = new OO.ui.ButtonWidget( { label: 'Draw 5' } );
 		this.helpButton = new OO.ui.ButtonWidget( { icon: 'help', label: 'Help', framed: false, classes: [ 'game-help' ] } );
 		this.roomLabel = new OO.ui.LabelWidget( { label: 'Room: ' + Cards.roomName, classes: [ 'game-help' ] } );
+		this.localeDropdown = new OO.ui.DropdownInputWidget( {
+			classes: [ 'game-locale' ],
+			value: Cards.locale,
+			options: Object.keys( Cards.data.locales ).map( ( locale ) => ( {
+				data: locale,
+				label: Cards.data.locales[ locale ]
+			} ) )
+		} );
 		this.audioToggle = new OO.ui.CheckboxInputWidget( { selected: true } );
 		const audioToggleField = new OO.ui.FieldLayout( this.audioToggle, {
 			classes: [ 'game-audiotoggle' ],
@@ -31,6 +39,12 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 				this.emit( 'userName' );
 			} );
 
+		this.localeDropdown.on( 'change', ( locale ) => {
+			// Do not send the locale back when it came from the server
+			if ( locale !== Cards.locale ) {
+				this.emit( 'command', 'locale', locale );
+			}
+		} );
 		this.startButton.on( 'click', this.emit.bind( this, 'command', 'start' ) );
 		this.clearButton.on( 'click', this.onClearClick.bind( this ) );
 		// Debounce 1000ms to avoid accidental double deal
@@ -47,6 +61,7 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 			users: 'onUsers',
 			userOrder: 'updateUserOrder',
 			cards: 'onCards',
+			locale: 'onLocale',
 			state: 'onState'
 		} );
 
@@ -64,6 +79,7 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 			$( '<div>' ).addClass( 'game-columns' ).append(
 				$( '<div>' ).addClass( 'game-left' ).append(
 					$( '<div>' ).addClass( 'game-controls' ).append(
+						this.localeDropdown.$element,
 						this.startButton.$element, this.clearButton.$element,
 						this.draw2Button.$element, this.draw5Button.$element,
 						audioToggleField.$element,
@@ -112,6 +128,10 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 		);
 		this.draw5Button.setDisabled(
 			this.model.state !== 'started'
+		);
+		this.localeDropdown.setDisabled(
+			this.model.state === 'started' ||
+			!( localStorage.getItem( 'cards-userId' ) in this.model.users )
 		);
 		// Only users in the game have a name to show
 		const isInGame = localStorage.getItem( 'cards-userId' ) in this.model.users;
@@ -170,6 +190,13 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 	onCards() {
 		this.played.update();
 		this.onUsers();
+	}
+
+	onLocale() {
+		this.localeDropdown.setValue( Cards.locale );
+		// Draw the cards again with the new names and currency
+		this.onHand();
+		this.onCards();
 	}
 
 	onState() {

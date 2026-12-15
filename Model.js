@@ -2,7 +2,9 @@
 
 const
 	shuffle = require( 'shuffle-array' ),
-	OO = require( 'oojs' );
+	OO = require( 'oojs' ),
+	// Keys of Cards.data.locales in the client
+	LOCALES = [ 'gb', 'us' ];
 
 class Model {
 	constructor( roomName ) {
@@ -10,6 +12,8 @@ class Model {
 		OO.EventEmitter.call( this );
 
 		this.roomName = roomName;
+		// Keep the deck when the game is cleared
+		this.locale = 'gb';
 
 		this.clear();
 	}
@@ -45,6 +49,14 @@ class Model {
 			if ( userName ) {
 				console.log( this.roomName + ': User ' + userId + ' set name to ' + userName );
 			}
+		}
+	}
+
+	setLocale( userId, locale ) {
+		if ( this.state === 'init' && LOCALES.includes( locale ) && locale !== this.locale ) {
+			this.locale = locale;
+			this.emit( 'locale' );
+			this.log( '🃏 ' + this.users[ userId ] + ' chose the ' + locale.toUpperCase() + ' deck', 'game' );
 		}
 	}
 
