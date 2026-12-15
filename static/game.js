@@ -78,6 +78,13 @@
 			view.log( message, type );
 		} );
 
+		socket.on( 'logMessages', ( logMessages ) => {
+			view.clearLog();
+			logMessages.forEach( ( logMessage ) => {
+				view.log( logMessage.message, logMessage.type );
+			} );
+		} );
+
 		socket.on( 'sound', ( sounds, spacing ) => {
 			if ( view.audioToggle.isSelected() ) {
 				Cards.playSequence( sounds, spacing );
