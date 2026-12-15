@@ -36,7 +36,7 @@
 		<script src="../data.js"></script>
 		<script src="../ui/HelpDialog.js"></script>
 		<script>
-			Cards.roomName = <%- JSON.stringify( roomName ); %>;
+			Cards.roomName = <%- JSON.stringify( roomName ).replace( /</g, '\\u003c' ) %>;
 		</script>
 
 		<script src="../game.js"></script>
