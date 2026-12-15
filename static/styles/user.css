@@ -6,7 +6,7 @@
 	width: 100%;
 }
 
-.game-user:before {
+.game-user::before {
 	content: attr( data-user );
 }
 
@@ -26,17 +26,17 @@
 	min-width: 20em;
 }
 
-.game-money:before,
-.game-property:before {
+.game-money::before,
+.game-property::before {
 	display: block;
 	font-size: 1.2em;
 }
 
-.game-money:before {
+.game-money::before {
 	content: 'Money';
 }
 
-.game-property:before {
+.game-property::before {
 	content: 'Property';
 }
 
@@ -83,7 +83,7 @@
 	font-size: 0.85em;
 }
 
-.game-hand:before {
+.game-hand::before {
 	content: attr( data-hand );
 	display: block;
 }

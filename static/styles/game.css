@@ -1,5 +1,6 @@
 body {
 	font-family: sans-serif;
+	/* stylelint-disable-next-line declaration-property-unit-disallowed-list */
 	font-size: 14px;
 	margin: 0;
 }
@@ -54,9 +55,9 @@ body {
 	box-sizing: border-box;
 }
 
-.game-user:before,
-.game-log:before,
-.game-played:before {
+.game-user::before,
+.game-log::before,
+.game-played::before {
 	display: block;
 	margin-bottom: 1em;
 	font-size: 1.2em;
@@ -104,7 +105,7 @@ body {
 	font-size: 1.3em;
 }
 
-.game-log:before {
+.game-log::before {
 	content: 'Log';
 }
 
@@ -124,7 +125,7 @@ body {
 	box-shadow: inset 0 0 0 1px #000;
 }
 
-.game-played:before {
+.game-played::before {
 	content: 'Recently played actions';
 }
 

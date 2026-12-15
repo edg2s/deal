@@ -1,5 +1,6 @@
 body {
 	font-family: sans-serif;
+	/* stylelint-disable-next-line declaration-property-unit-disallowed-list */
 	font-size: 14px;
 	margin: 0;
 }

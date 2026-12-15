@@ -5,7 +5,7 @@
 
 	let promise = $.Deferred().resolve().promise();
 	if ( !userName ) {
-		promise = OO.ui.prompt( 'Enter your name' ).done( ( result ) => {
+		promise = OO.ui.prompt( 'Enter your name' ).then( ( result ) => {
 			userName = result || 'Anon ' + Math.floor( Math.random() * 1000 );
 		} );
 	}

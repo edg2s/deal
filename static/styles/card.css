@@ -1,5 +1,4 @@
 .oo-ui-icon-money {
-	/* stylelint-disable-next-line */
 	background-image: url(money.svg);
 }
 
@@ -346,7 +345,7 @@
 	position: relative;
 }
 
-.card-property ol li:before {
+.card-property ol li::before {
 	position: absolute;
 	left: 0;
 	content: '. . . . . . . .';
@@ -365,7 +364,7 @@
 	line-height: 1.5em;
 }
 
-.card-wildcard ol li:before {
+.card-wildcard ol li::before {
 	content: '. .';
 }
 

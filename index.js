@@ -152,7 +152,7 @@ function createServer( app ) {
 			}
 		} );
 
-		socket.on( 'disconnect', function () {
+		socket.on( 'disconnect', () => {
 			console.log( roomName + ': User ' + userId + ' disconnected' );
 		} );
 	} );
