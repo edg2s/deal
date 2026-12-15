@@ -15,6 +15,17 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 			label: 'Sounds'
 		} );
 
+		this.chatInput = new OO.ui.TextInputWidget( {
+			placeholder: 'Send a message',
+			maxLength: 500
+		} );
+		this.chatButton = new OO.ui.ButtonWidget( { label: 'Send' } );
+		const chatField = new OO.ui.ActionFieldLayout( this.chatInput, this.chatButton, {
+			classes: [ 'game-chat' ]
+		} );
+		this.chatInput.on( 'enter', this.onChatSubmit.bind( this ) );
+		this.chatButton.on( 'click', this.onChatSubmit.bind( this ) );
+
 		this.userNameInput = new OO.ui.TextInputWidget()
 			.on( 'change', () => {
 				this.emit( 'userName' );
@@ -65,6 +76,7 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 							this.userNameInput.$element
 						),
 						this.played.$element,
+						chatField.$element,
 						this.$log,
 						new OO.ui.ButtonWidget( {
 							framed: false,
@@ -98,19 +110,34 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 		this.draw5Button.setDisabled(
 			this.model.state !== 'started'
 		);
+		// Only users in the game have a name to show
+		const isInGame = localStorage.getItem( 'cards-userId' ) in this.model.users;
+		this.chatInput.setDisabled( !isInGame );
+		this.chatButton.setDisabled( !isInGame );
+	}
+
+	onChatSubmit() {
+		const text = this.chatInput.getValue().trim();
+		if ( text ) {
+			this.emit( 'command', 'chat', text );
+			this.chatInput.setValue( '' );
+		}
 	}
 
 	log( message, type ) {
-		message = message.replace(
-			/%card-([0-9]+)/,
-			function () {
-				return new Cards.CardModel( +arguments[ 1 ] ).title;
-			}
-		);
+		if ( type !== 'chat' ) {
+			message = message.replace(
+				/%card-([0-9]+)/,
+				function () {
+					return new Cards.CardModel( +arguments[ 1 ] ).title;
+				}
+			);
+		}
 		this.$log.prepend(
 			$( '<div>' )
 				.addClass( 'game-message' )
 				// The following classes are used here:
+				// * game-message-chat
 				// * game-message-discard
 				// * game-message-game
 				// * game-message-pass

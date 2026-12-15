@@ -9,7 +9,8 @@ const
 	Model = require( './Model' ),
 	models = {},
 	// The client draws 2 or 5 cards.
-	MAX_DRAW_COUNT = 5;
+	MAX_DRAW_COUNT = 5,
+	MAX_CHAT_LENGTH = 500;
 
 function initApp() {
 	const app = express();
@@ -168,6 +169,14 @@ function createServer( app ) {
 				}
 				case 'userName': {
 					model.setUserName( userId, args[ 0 ] );
+					break;
+				}
+				case 'chat': {
+					const text = args[ 0 ];
+					if ( typeof text !== 'string' ) {
+						break;
+					}
+					model.chat( userId, text.trim().slice( 0, MAX_CHAT_LENGTH ) );
 					break;
 				}
 			}

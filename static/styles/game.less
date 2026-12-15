@@ -77,6 +77,7 @@ body {
 
 .game-message {
 	margin-bottom: 0.5em;
+	overflow-wrap: anywhere;
 
 	&:first-child {
 		font-weight: bold;
@@ -88,6 +89,25 @@ body {
 	&:nth-child( 4 ) {
 		font-size: 1.3em;
 	}
+}
+
+.game-chat {
+	margin: 1em 0 0;
+
+	.oo-ui-textInputWidget {
+		max-width: none;
+	}
+}
+
+// The other parts of the column set its width, not long messages.
+.game-chat,
+.game-log {
+	width: 0;
+	min-width: 100%;
+}
+
+.game-message-chat {
+	color: #36c;
 }
 
 .game-message-discard,

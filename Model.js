@@ -104,6 +104,12 @@ class Model {
 		}
 	}
 
+	chat( userId, text ) {
+		if ( userId in this.users && text ) {
+			this.log( '💬 ' + this.users[ userId ] + ': ' + text, 'chat' );
+		}
+	}
+
 	log( message, type ) {
 		this.emit( 'log', message, type );
 	}
