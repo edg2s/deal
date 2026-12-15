@@ -185,6 +185,7 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 			return cardView;
 		} );
 		this.hand.clearItems().addItems( items );
+		this.hand.updateStacks();
 	}
 
 	onUsers() {

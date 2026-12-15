@@ -6,6 +6,7 @@ Cards.GameModel = class {
 		this.users = {};
 		this.userOrder = [];
 		this.hand = [];
+		this.stackedCardIds = [];
 		this.state = 'init';
 	}
 
@@ -24,8 +25,9 @@ Cards.GameModel = class {
 		this.emit( 'userOrder' );
 	}
 
-	setHand( hand ) {
+	setHand( hand, stackedCardIds ) {
 		this.hand = hand;
+		this.stackedCardIds = stackedCardIds;
 		this.emit( 'hand' );
 	}
 
