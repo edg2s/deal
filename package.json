@@ -2,12 +2,13 @@
 	"name": "deal",
 	"scripts": {
 		"start": "node index.js",
-		"test": "eslint --cache . && stylelint \"static/**/*.css\"",
+		"test": "eslint --cache . && stylelint \"static/**/*.less\"",
 		"postinstall": "cd static && npm install"
 	},
 	"dependencies": {
 		"ejs": "^3.1.6",
 		"express": "^4.17.1",
+		"less": "^4.9.1",
 		"oojs": "^6.0.0",
 		"shuffle-array": "^1.0.1",
 		"socket.io": "^4.1.2"

@@ -53,15 +53,13 @@ body {
 .game-played {
 	padding: 1em;
 	box-sizing: border-box;
-}
 
-.game-user::before,
-.game-log::before,
-.game-played::before {
-	display: block;
-	margin-bottom: 1em;
-	font-size: 1.2em;
-	font-weight: bold;
+	&::before {
+		display: block;
+		margin-bottom: 1em;
+		font-size: 1.2em;
+		font-weight: bold;
+	}
 }
 
 .game-log {
@@ -71,10 +69,25 @@ body {
 	font-size: 0.75em;
 	max-height: 30em;
 	overflow-y: auto;
+
+	&::before {
+		content: 'Log';
+	}
 }
 
 .game-message {
 	margin-bottom: 0.5em;
+
+	&:first-child {
+		font-weight: bold;
+		font-size: 1.4em;
+	}
+
+	&:nth-child( 2 ),
+	&:nth-child( 3 ),
+	&:nth-child( 4 ) {
+		font-size: 1.3em;
+	}
 }
 
 .game-message-discard,
@@ -94,21 +107,6 @@ body {
 	color: #000;
 }
 
-.game-message:first-child {
-	font-weight: bold;
-	font-size: 1.4em;
-}
-
-.game-message:nth-child( 2 ),
-.game-message:nth-child( 3 ),
-.game-message:nth-child( 4 ) {
-	font-size: 1.3em;
-}
-
-.game-log::before {
-	content: 'Log';
-}
-
 .game-played {
 	margin: 1em 0;
 	border: 1px solid #999;
@@ -117,22 +115,22 @@ body {
 	white-space: nowrap;
 	min-width: 33em;
 	min-height: 30em;
-}
 
-.game-played.droppable {
-	background-color: #dfd;
-	border-color: #000;
-	box-shadow: inset 0 0 0 1px #000;
-}
+	&.droppable {
+		background-color: #dfd;
+		border-color: #000;
+		box-shadow: inset 0 0 0 1px #000;
+	}
 
-.game-played::before {
-	content: 'Recently played actions';
-}
+	&::before {
+		content: 'Recently played actions';
+	}
 
-.game-played .card-container:nth-child( 2 ) {
-	margin-left: -13em;
-}
+	.card-container:nth-child( 2 ) {
+		margin-left: -13em;
+	}
 
-.game-played .card-container:nth-child( 3 ) {
-	margin-left: -9em;
+	.card-container:nth-child( 3 ) {
+		margin-left: -9em;
+	}
 }

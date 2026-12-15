@@ -6,14 +6,14 @@
 	position: relative;
 	display: inline-block;
 	margin: 1em;
-}
 
-.card-container:hover {
-	z-index: 1;
-}
+	&:hover {
+		z-index: 1;
+	}
 
-.card-container + .card-container {
-	margin-left: -5em;
+	& + & {
+		margin-left: -5em;
+	}
 }
 
 .card {
@@ -52,14 +52,14 @@
 	bottom: -0.5em;
 	left: 0;
 	width: 100%;
-}
 
-.card-buttons > .oo-ui-buttonGroupWidget {
-	box-shadow: 0 0 0.3em rgba( 0, 0, 0, 0.25 );
-}
+	> .oo-ui-buttonGroupWidget {
+		box-shadow: 0 0 0.3em rgba( 0, 0, 0, 0.25 );
+	}
 
-.game-money .card-buttons {
-	bottom: 6.5em;
+	.game-money & {
+		bottom: 6.5em;
+	}
 }
 
 .card-value {
@@ -74,13 +74,13 @@
 	border: 1px solid #000;
 	background: #fff;
 	font-variant: small-caps;
-}
 
-.card-value + .card-value {
-	top: auto;
-	left: auto;
-	bottom: -0.8em;
-	right: -0.8em;
+	& + & {
+		top: auto;
+		left: auto;
+		bottom: -0.8em;
+		right: -0.8em;
+	}
 }
 
 .card-description {
@@ -118,17 +118,19 @@
 
 /* Actions */
 
-.card-action .card-title {
-	background: #fff;
-}
+.card-action {
+	.card-title {
+		background: #fff;
+	}
 
-.card-action .card-icon {
-	font-size: 3em;
-	line-height: 1em;
-}
+	.card-icon {
+		font-size: 3em;
+		line-height: 1em;
+	}
 
-.card-action .card-text {
-	font-size: 1.5em;
+	.card-text {
+		font-size: 1.5em;
+	}
 }
 
 .card-action-double .card-inner,
@@ -167,14 +169,16 @@
 
 /* Money */
 
-.card-money .card-title {
-	font-variant: small-caps;
-	background: rgba( 255, 255, 255, 0.5 );
-}
+.card-money {
+	.card-title {
+		font-variant: small-caps;
+		background: rgba( 255, 255, 255, 0.5 );
+	}
 
-.card-money .card-text {
-	font-size: 3em;
-	transform: rotate( 90deg );
+	.card-text {
+		font-size: 3em;
+		transform: rotate( 90deg );
+	}
 }
 
 .card-money-10 .card-inner {
@@ -203,18 +207,57 @@
 
 /* Rent */
 
-.card-rent .card-inner {
-	background: #efb;
-}
+.card-rent {
+	.card-inner {
+		background: #efb;
+	}
 
-.card-rent .card-title {
-	border-width: 1.5em;
-	border-style: solid;
-	background: #fff;
-}
+	.card-title {
+		border-width: 1.5em;
+		border-style: solid;
+		background: #fff;
+	}
 
-.card-rent .card-text {
-	font-size: 2em;
+	.card-text {
+		font-size: 2em;
+	}
+
+	.card-rent-all {
+		border: 0;
+		background: url( conic-all.png );
+		background-size: contain;
+		/* stylelint-disable */
+		background-image: conic-gradient(
+			#a51 36deg,
+			#5bf 36deg,
+			#5bf 72deg,
+			#f6b 72deg,
+			#f6b 108deg,
+			#fa2 108deg,
+			#fa2 144deg,
+			#c00 144deg,
+			#c00 180deg,
+			#fe0 180deg,
+			#fe0 216deg,
+			#090 216deg,
+			#090 252deg,
+			#44f 252deg,
+			#44f 288deg,
+			#000 288deg,
+			#000 324deg,
+			#8dc 324deg
+		);
+		/* stylelint-enable */
+
+		.card-text {
+			width: 3.5em;
+			height: 3.5em;
+			line-height: 3.5em;
+			border-radius: 50%;
+			background: #fff;
+			margin: 0 auto;
+		}
+	}
 }
 
 .card-rent-dblue-green {
@@ -237,56 +280,41 @@
 	border-color: #8dc #8dc #000 #000;
 }
 
-.card-rent .card-rent-all {
-	border: 0;
-	background: url( conic-all.png );
-	background-size: contain;
-	/* stylelint-disable */
-	background-image: conic-gradient(
-		#a51 36deg,
-		#5bf 36deg,
-		#5bf 72deg,
-		#f6b 72deg,
-		#f6b 108deg,
-		#fa2 108deg,
-		#fa2 144deg,
-		#c00 144deg,
-		#c00 180deg,
-		#fe0 180deg,
-		#fe0 216deg,
-		#090 216deg,
-		#090 252deg,
-		#44f 252deg,
-		#44f 288deg,
-		#000 288deg,
-		#000 324deg,
-		#8dc 324deg
-	);
-	/* stylelint-enable */
-}
-
-.card-rent .card-rent-all .card-text {
-	width: 3.5em;
-	height: 3.5em;
-	line-height: 3.5em;
-	border-radius: 50%;
-	background: #fff;
-	margin: 0 auto;
-}
-
 /* Properties */
 
-.card-property .card-inner {
-	justify-content: start;
-}
+.card-property {
+	.card-inner {
+		justify-content: start;
+	}
 
-.card-property .card-title {
-	text-align: center;
-	padding: 0.5em 1.5em;
-	border: 1px solid #000;
-	margin: 0.5em;
-	font-weight: bold;
-	height: 2em;
+	.card-title {
+		text-align: center;
+		padding: 0.5em 1.5em;
+		border: 1px solid #000;
+		margin: 0.5em;
+		font-weight: bold;
+		height: 2em;
+	}
+
+	ol {
+		text-align: right;
+		font-size: 1.5em;
+		padding: 0 0.5em 0 1.5em;
+		line-height: 2em;
+		margin: 0.5em 0;
+
+		li {
+			position: relative;
+
+			&::before {
+				position: absolute;
+				left: 0;
+				content: '. . . . . . . .';
+				float: left;
+				white-space: nowrap;
+			}
+		}
+	}
 }
 
 .card-property-dblue .card-title {
@@ -333,39 +361,21 @@
 	color: #fff;
 }
 
-.card-property ol {
-	text-align: right;
-	font-size: 1.5em;
-	padding: 0 0.5em 0 1.5em;
-	line-height: 2em;
-	margin: 0.5em 0;
-}
-
-.card-property ol li {
-	position: relative;
-}
-
-.card-property ol li::before {
-	position: absolute;
-	left: 0;
-	content: '. . . . . . . .';
-	float: left;
-	white-space: nowrap;
-}
-
 /* Wild cards */
 
-.card-wildcard .card-inner {
-	justify-content: start;
-}
+.card-wildcard {
+	.card-inner {
+		justify-content: start;
+	}
 
-.card-wildcard ol {
-	width: 3em;
-	line-height: 1.5em;
-}
+	ol {
+		width: 3em;
+		line-height: 1.5em;
 
-.card-wildcard ol li::before {
-	content: '. .';
+		li::before {
+			content: '. .';
+		}
+	}
 }
 
 .card-wildcard-1 {
@@ -404,10 +414,10 @@
 		#a51 90%
 	);
 	/* stylelint-enable */
-}
 
-.card-wildcard-all .card-title .text {
-	background: #fff;
-	margin: 1em 0;
-	padding: 0.5em 0;
+	.text {
+		background: #fff;
+		margin: 1em 0;
+		padding: 0.5em 0;
+	}
 }

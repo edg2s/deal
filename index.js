@@ -2,6 +2,8 @@
 
 const
 	express = require( 'express' ),
+	fs = require( 'fs' ),
+	less = require( 'less' ),
 	http = require( 'http' ),
 	socketIO = require( 'socket.io' ),
 	Model = require( './Model' ),
@@ -9,6 +11,30 @@ const
 
 function initApp() {
 	const app = express();
+
+	app.get( '/styles/:name([a-z]+).css', ( req, res, next ) => {
+		const stylesDir = __dirname + '/static/styles';
+		const filename = stylesDir + '/' + req.params.name + '.less';
+		// The route pattern allows only lowercase letters in the name.
+		// eslint-disable-next-line security/detect-non-literal-fs-filename
+		fs.readFile( filename, 'utf8', ( readErr, source ) => {
+			if ( readErr ) {
+				next();
+				return;
+			}
+			less.render( source, {
+				filename: filename,
+				// Map to the .less files, which express.static serves next to the .css URLs.
+				sourceMap: {
+					sourceMapFileInline: true,
+					sourceMapBasepath: stylesDir
+				}
+			} ).then( ( output ) => {
+				res.type( 'css' ).send( output.css );
+			}, next );
+		} );
+	} );
+
 	app.use( express.static( __dirname + '/static' ) );
 	app.set( 'view engine', 'ejs' );
 
