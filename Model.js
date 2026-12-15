@@ -23,6 +23,7 @@ class Model {
 			rotated: {}
 		};
 		this.state = 'init';
+		this.logMessages = [];
 		this.emit( 'cards' );
 		this.emit( 'users' );
 		this.emit( 'state' );
@@ -105,6 +106,7 @@ class Model {
 	}
 
 	log( message, type ) {
+		this.logMessages.push( { message: message, type: type } );
 		this.emit( 'log', message, type );
 	}
 

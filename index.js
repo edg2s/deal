@@ -139,6 +139,7 @@ function createServer( app ) {
 		model.emit( 'cards' );
 		model.emit( 'users' );
 		model.emit( 'state' );
+		context.emit( 'logMessages', model.logMessages );
 
 		socket.on( 'command', ( command, ...args ) => {
 			switch ( command ) {
