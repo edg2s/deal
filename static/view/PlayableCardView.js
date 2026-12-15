@@ -23,6 +23,12 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 		const passButton = new OO.ui.ButtonWidget( { icon: 'userGroup', title: 'Pass to another player' } );
 		const discardButton = new OO.ui.ButtonWidget( { icon: 'trash', title: 'Discard', flags: [ 'destructive' ] } );
 		const undoButton = new OO.ui.ButtonWidget( { icon: 'downTriangle', title: 'Return to my hand' } );
+		this.isStacked = location === 'hand' && this.gameView.model.stackedCardIds.indexOf( this.model.id ) !== -1;
+		const stackButton = new OO.ui.ToggleButtonWidget( {
+			icon: 'merge',
+			title: 'Stack on the card to the left',
+			value: this.isStacked
+		} );
 
 		moveLeftButton.on( 'click', this.onMove.bind( this, -1 ) );
 		moveRightButton.on( 'click', this.onMove.bind( this, 1 ) );
@@ -32,6 +38,10 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 		discardButton.on( 'click', this.onDiscard.bind( this ) );
 		passButton.on( 'click', this.onPass.bind( this ) );
 		undoButton.on( 'click', this.emit.bind( this, 'action', 'undo', this.model.id, location ) );
+		stackButton.on( 'change', ( isStacked ) => {
+			this.setStacked( isStacked );
+			this.cardList.updateStacks();
+		} );
 
 		const items = [];
 		if ( Cards.isMobile && ( location === 'hand' || isCurrentUser ) ) {
@@ -58,6 +68,10 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 				items.push( passButton );
 			}
 			if ( location === 'hand' ) {
+				// Touch screens have no drag and drop, see CardList for that
+				if ( Cards.isMobile ) {
+					items.push( stackButton );
+				}
 				items.push( discardButton );
 			}
 		}
@@ -162,14 +176,25 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 		} );
 	}
 
+	/**
+	 * Set whether the card is stacked on the card to its left, and tell the server.
+	 *
+	 * @param {boolean} isStacked
+	 */
+	setStacked( isStacked ) {
+		this.isStacked = isStacked;
+		this.emit( 'action', 'stack', this.model.id, isStacked );
+	}
+
 	onMove( dir ) {
 		const items = this.cardList.items;
 		const index = items.indexOf( this );
 		const newIndex = index + dir;
 
 		if ( newIndex >= 0 && newIndex < items.length ) {
-			this.cardList.emit( 'reorder', this, index + dir );
+			// Move first, so that the 'reorder' handlers see the new order
 			this.cardList.addItems( [ this ], index + dir );
+			this.cardList.emit( 'reorder', this, index + dir );
 		}
 	}
 };

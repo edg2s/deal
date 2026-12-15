@@ -14,6 +14,44 @@
 	& + & {
 		margin-left: -5em;
 	}
+
+	.game-hand & {
+		vertical-align: top;
+	}
+
+	// Put the card on the card to its left, lower by the stack depth
+	&.card-container-stacked {
+		// Width of a card (14em inner, 1em padding and 1px border on each side) and its right margin
+		margin-left: calc( -17em - 2px );
+		margin-top: calc( 1em + var( --stack-depth ) * 4.5em );
+	}
+
+	// Drop markers in the hand, see CardList
+	&.card-container-stack-target {
+		z-index: 1;
+		border-radius: 0.5em;
+		outline: 3px solid #36c;
+		outline-offset: 2px;
+	}
+
+	&.card-container-insert-before::before,
+	&.card-container-insert-after::after {
+		content: '';
+		position: absolute;
+		z-index: 2;
+		top: 0;
+		bottom: 0;
+		width: 4px;
+		background: #36c;
+	}
+
+	&.card-container-insert-before::before {
+		left: -6px;
+	}
+
+	&.card-container-insert-after::after {
+		right: -6px;
+	}
 }
 
 .card {

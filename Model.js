@@ -26,6 +26,8 @@ class Model {
 			hands: {},
 			rotated: {}
 		};
+		// Not in this.cards, because other users must not see the hidden card IDs
+		this.stackedCards = {};
 		this.state = 'init';
 		this.logMessages = [];
 		this.userOrder = [];
@@ -67,6 +69,22 @@ class Model {
 			money: []
 		};
 		return this.cards.hands[ userId ];
+	}
+
+	getStackedCards( userId ) {
+		this.stackedCards[ userId ] = this.stackedCards[ userId ] || new Set();
+		return this.stackedCards[ userId ];
+	}
+
+	stack( userId, cardId, isStacked ) {
+		if ( !this.getHand( userId ).hidden.includes( cardId ) ) {
+			return;
+		}
+		if ( isStacked ) {
+			this.getStackedCards( userId ).add( cardId );
+		} else {
+			this.getStackedCards( userId ).delete( cardId );
+		}
 	}
 
 	getVisibleCards() {
@@ -167,6 +185,15 @@ class Model {
 			type
 		);
 		if ( cardIndex !== -1 ) {
+			if ( from === this.getHand( userId ).hidden ) {
+				const stackedCards = this.getStackedCards( userId );
+				const isTopCard = cardIndex === 0 || !stackedCards.has( cardId );
+				// When the top card of a stack leaves, the next card becomes the top card
+				if ( isTopCard && cardIndex + 1 < from.length ) {
+					stackedCards.delete( from[ cardIndex + 1 ] );
+				}
+				stackedCards.delete( cardId );
+			}
 			from.splice( cardIndex, 1 );
 			to.push( cardId );
 			this.emit( 'cards' );

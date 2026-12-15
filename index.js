@@ -140,7 +140,7 @@ function createServer( app ) {
 
 		// Only send hidden cards to the user
 		const sendHand = () => {
-			context.emit( 'hand', model.getHand( userId ).hidden );
+			context.emit( 'hand', model.getHand( userId ).hidden, Array.from( model.getStackedCards( userId ) ) );
 		};
 		model.on( 'cards', sendHand );
 
@@ -209,7 +209,8 @@ function createServer( app ) {
 				case 'passMoney':
 				case 'undo':
 				case 'discard':
-				case 'reorder': {
+				case 'reorder':
+				case 'stack': {
 					model[ command ].apply( model, [ userId ].concat( args ) );
 					break;
 				}

@@ -78,8 +78,8 @@
 			model.setCards( cards );
 		} );
 
-		socket.on( 'hand', ( hand ) => {
-			model.setHand( hand );
+		socket.on( 'hand', ( hand, stackedCardIds ) => {
+			model.setHand( hand, stackedCardIds );
 		} );
 
 		socket.on( 'log', ( message, type ) => {
