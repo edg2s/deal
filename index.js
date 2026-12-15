@@ -7,7 +7,9 @@ const
 	http = require( 'http' ),
 	socketIO = require( 'socket.io' ),
 	Model = require( './Model' ),
-	models = {};
+	models = {},
+	// The client draws 2 or 5 cards.
+	MAX_DRAW_COUNT = 5;
 
 function initApp() {
 	const app = express();
@@ -135,11 +137,12 @@ function createServer( app ) {
 					break;
 				}
 				case 'draw': {
-					{
-						const count = args[ 0 ];
-						model.deal( userId, count );
-						context.broadcoast( 'sound', Array( count ).fill( 'card', 'card' ), 300 );
+					const count = args[ 0 ];
+					if ( !Number.isInteger( count ) || count < 1 || count > MAX_DRAW_COUNT ) {
+						break;
 					}
+					model.deal( userId, count );
+					context.broadcoast( 'sound', Array( count ).fill( 'card' ), 300 );
 					break;
 				}
 				case 'userName': {
