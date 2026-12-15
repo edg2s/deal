@@ -1,5 +1,8 @@
 {
 	"name": "deal",
+	"engines": {
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+	},
 	"scripts": {
 		"start": "node index.js",
 		"test": "eslint --cache . && stylelint \"static/**/*.less\"",
