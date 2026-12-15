@@ -62,6 +62,10 @@
 			model.setState( state );
 		} );
 
+		socket.on( 'locale', ( locale ) => {
+			model.setLocale( locale );
+		} );
+
 		socket.on( 'users', ( users ) => {
 			model.setUsers( users );
 		} );

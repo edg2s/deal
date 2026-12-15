@@ -29,6 +29,11 @@ Cards.GameModel = class {
 		this.emit( 'hand' );
 	}
 
+	setLocale( locale ) {
+		Cards.locale = locale;
+		this.emit( 'locale' );
+	}
+
 	setState( state ) {
 		this.state = state;
 		this.emit( 'state' );

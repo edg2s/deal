@@ -465,6 +465,11 @@ Cards.data.rent = {
 	utility: [ 1, 2 ]
 };
 
+Cards.data.locales = {
+	gb: 'UK deck (£)',
+	us: 'US deck ($)'
+};
+
 Cards.data.currency = {
 	gb: '£',
 	us: '$'
@@ -478,7 +483,9 @@ Cards.data.actions = {
 	},
 	collector: {
 		title: 'Debt collector',
-		description: 'Force any player to pay you ' + Cards.currency( 5 ) + '.',
+		get description() {
+			return 'Force any player to pay you ' + Cards.currency( 5 ) + '.';
+		},
 		icon: '💰'
 	},
 	double: {
@@ -493,23 +500,29 @@ Cards.data.actions = {
 	},
 	hotel: {
 		title: 'Hotel',
-		description: {
-			gb: 'Add onto any full set you own to add ' + Cards.currency( 4 ) + ' to the rent value. (Except stations and utilities.)',
-			us: 'Add onto any full set you own to add ' + Cards.currency( 4 ) + ' to the rent value. (Except railroads and utilities.)'
+		get description() {
+			return {
+				gb: 'Add onto any full set you own to add ' + Cards.currency( 4 ) + ' to the rent value. (Except stations and utilities.)',
+				us: 'Add onto any full set you own to add ' + Cards.currency( 4 ) + ' to the rent value. (Except railroads and utilities.)'
+			};
 		},
 		icon: '🏨'
 	},
 	house: {
 		title: 'House',
-		description: {
-			gb: 'Add onto any full set you own to add ' + Cards.currency( 3 ) + ' to the rent value. (Except stations and utilities.)',
-			us: 'Add onto any full set you own to add ' + Cards.currency( 3 ) + ' to the rent value. (Except railroads and utilities.)'
+		get description() {
+			return {
+				gb: 'Add onto any full set you own to add ' + Cards.currency( 3 ) + ' to the rent value. (Except stations and utilities.)',
+				us: 'Add onto any full set you own to add ' + Cards.currency( 3 ) + ' to the rent value. (Except railroads and utilities.)'
+			};
 		},
 		icon: '🏠'
 	},
 	birthday: {
 		title: 'It\'s my birthday',
-		description: 'All players give you ' + Cards.currency( 2 ) + ' as a "gift".',
+		get description() {
+			return 'All players give you ' + Cards.currency( 2 ) + ' as a "gift".';
+		},
 		icon: '🎁'
 	},
 	no: {

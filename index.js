@@ -94,6 +94,10 @@ function createModel( context, roomName ) {
 		context.broadcoast( 'state', model.state );
 	} );
 
+	model.on( 'locale', () => {
+		context.broadcoast( 'locale', model.locale );
+	} );
+
 	model.on( 'userOrder', () => {
 		context.broadcoast( 'userOrder', model.userOrder );
 	} );
@@ -144,6 +148,7 @@ function createServer( app ) {
 		model.emit( 'cards' );
 		model.emit( 'users' );
 		model.emit( 'state' );
+		model.emit( 'locale' );
 		model.emit( 'userOrder' );
 		context.emit( 'logMessages', model.logMessages );
 
@@ -175,6 +180,12 @@ function createServer( app ) {
 				}
 				case 'userName': {
 					model.setUserName( userId, args[ 0 ] );
+					break;
+				}
+				case 'locale': {
+					if ( userId in model.users ) {
+						model.setLocale( userId, args[ 0 ] );
+					}
 					break;
 				}
 				case 'chat': {
