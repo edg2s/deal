@@ -12,9 +12,9 @@ const
 function initApp() {
 	const app = express();
 
-	app.get( '/styles/:name([a-z]+).css', ( req, res, next ) => {
+	app.get( /^\/styles\/([a-z]+)\.css$/, ( req, res, next ) => {
 		const stylesDir = __dirname + '/static/styles';
-		const filename = stylesDir + '/' + req.params.name + '.less';
+		const filename = stylesDir + '/' + req.params[ 0 ] + '.less';
 		// The route pattern allows only lowercase letters in the name.
 		// eslint-disable-next-line security/detect-non-literal-fs-filename
 		fs.readFile( filename, 'utf8', ( readErr, source ) => {
