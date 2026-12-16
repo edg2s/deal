@@ -192,9 +192,12 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 		const newIndex = index + dir;
 
 		if ( newIndex >= 0 && newIndex < items.length ) {
+			// The list and the server remove the item before they insert it,
+			// so a move to the right needs one more.
+			const targetIndex = newIndex + ( dir > 0 ? 1 : 0 );
 			// Move first, so that the 'reorder' handlers see the new order
-			this.cardList.addItems( [ this ], index + dir );
-			this.cardList.emit( 'reorder', this, index + dir );
+			this.cardList.addItems( [ this ], targetIndex );
+			this.cardList.emit( 'reorder', this, targetIndex );
 		}
 	}
 };
