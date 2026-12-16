@@ -10,11 +10,8 @@ Cards.DroppableView = function () {
 
 OO.initClass( Cards.DroppableView );
 
-Cards.DroppableView.prototype.isDroppable = function () {
-	return true;
-};
-
-Cards.DroppableView.prototype.drop = function () {};
+// A class that uses this mixin defines isDroppable() and drop(). Defaults here
+// would replace them, because OO.mixinClass copies over the class methods.
 
 Cards.DroppableView.prototype.onDroppableOverOrEnter = function ( e ) {
 	this.droppable = this.isDroppable();
