@@ -124,9 +124,8 @@ function createServer( app ) {
 
 		const context = {
 			emit: socket.emit.bind( socket ),
-			broadcoast: function () {
-				const room = io.sockets.in( roomName );
-				room.emit.apply( room, arguments );
+			broadcoast: ( ...args ) => {
+				io.sockets.in( roomName ).emit( ...args );
 			}
 		};
 
@@ -211,7 +210,7 @@ function createServer( app ) {
 				case 'discard':
 				case 'reorder':
 				case 'stack': {
-					model[ command ].apply( model, [ userId ].concat( args ) );
+					model[ command ]( userId, ...args );
 					break;
 				}
 			}

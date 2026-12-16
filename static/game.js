@@ -23,12 +23,8 @@
 		const $game = $( '#game' );
 		$game.append( view.$element );
 
-		view.on( 'command', function () {
-			const args = Array.prototype.slice.call( arguments );
-			socket.emit.apply(
-				socket,
-				[ 'command' ].concat( args )
-			);
+		view.on( 'command', ( ...args ) => {
+			socket.emit( 'command', ...args );
 		} );
 
 		view.on( 'userName', () => {
@@ -40,12 +36,8 @@
 			}
 		} );
 
-		view.on( 'cardAction', function () {
-			const args = Array.prototype.slice.call( arguments );
-			socket.emit.apply(
-				socket,
-				[ 'cardAction' ].concat( args )
-			);
+		view.on( 'cardAction', ( ...args ) => {
+			socket.emit( 'cardAction', ...args );
 		} );
 
 		socket.on( 'init', ( userId ) => {
