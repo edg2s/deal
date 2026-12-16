@@ -20,6 +20,7 @@ module.exports = defineConfig( [
 			globals: {
 				OO: 'readonly',
 				io: 'readonly',
+				MobileDragDrop: 'readonly',
 				Cards: 'readonly'
 			}
 		}

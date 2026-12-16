@@ -17,6 +17,13 @@ Cards.CardList = class CardList extends OO.ui.Widget {
 		} );
 
 		this.on( 'reorder', () => this.updateStacks() );
+		// Accept the drag, so that dragover and drop come to this list. Desktop
+		// browsers do not need this, but the touch polyfill follows the spec.
+		this.$element.on( 'dragenter', ( e ) => {
+			if ( this.getDragItem() ) {
+				e.preventDefault();
+			}
+		} );
 
 		if ( location === 'hand' ) {
 			// The hand applies a drop itself, see onHandDragEnd
