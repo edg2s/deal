@@ -142,7 +142,7 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 	onRotate() {
 		this.emit( 'action', 'rotate', this.model.id );
 		// eslint-disable-next-line no-jquery/no-class-state
-		this.$card.toggleClass( 'card-rotated' );
+		this.cardView.$element.toggleClass( 'card-rotated' );
 	}
 
 	onPass() {
