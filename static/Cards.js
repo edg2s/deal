@@ -26,6 +26,22 @@ window.Cards = {
 	}
 };
 
+// Touch screens do not send drag events, so make them from touch events.
+// Hold to drag, so that a swipe still scrolls and a tap still clicks.
+MobileDragDrop.polyfill( {
+	holdToDrag: 300,
+	// The default uses composedPath(), which is empty when holdToDrag calls it
+	// after the touchstart event. The event target stays.
+	tryFindDraggableTarget: ( e ) => {
+		const draggableElement = e.target.closest( '[draggable]' );
+		return draggableElement && draggableElement.draggable ? draggableElement : undefined;
+	},
+	// Scroll the hand when a card is dragged near its edge
+	dragImageTranslateOverride: MobileDragDrop.scrollBehaviourDragImageTranslateOverride
+} );
+// iOS Safari needs a listener that is not passive, so that a drag can stop the page scroll
+window.addEventListener( 'touchmove', () => {}, { passive: false } );
+
 OO.ui.isMobile = function () {
 	return Cards.isMobile;
 };

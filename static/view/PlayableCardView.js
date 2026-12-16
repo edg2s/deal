@@ -2,6 +2,8 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 	constructor( gameView, id, cardList, isCurrentUser ) {
 		super();
 		OO.ui.mixin.DraggableElement.call( this );
+		// A touch drag has no mousedown first, and DraggableElement needs one to start a drag
+		this.$element.on( 'touchstart', this.onDragMouseDown.bind( this ) );
 
 		this.gameView = gameView;
 		this.cardView = new Cards.CardView( id );
