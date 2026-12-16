@@ -93,6 +93,12 @@
 
 	> .oo-ui-buttonGroupWidget {
 		box-shadow: 0 0 0.3em rgba( 0, 0, 0, 0.25 );
+
+		// One row for each group
+		& + .oo-ui-buttonGroupWidget {
+			display: table;
+			margin-top: 0.25em;
+		}
 	}
 
 	.game-money & {

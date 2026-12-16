@@ -24,11 +24,13 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 		const discardButton = new OO.ui.ButtonWidget( { icon: 'trash', title: 'Discard', flags: [ 'destructive' ] } );
 		const undoButton = new OO.ui.ButtonWidget( { icon: 'downTriangle', title: 'Return to my hand' } );
 		this.isStacked = location === 'hand' && this.gameView.model.stackedCardIds.includes( this.model.id );
-		const stackButton = new OO.ui.ToggleButtonWidget( {
-			icon: 'merge',
-			title: 'Stack on the card to the left',
-			value: this.isStacked
-		} );
+		const stackButton = new OO.ui.ToggleButtonWidget( { value: this.isStacked } );
+		const updateStackButton = () => {
+			stackButton
+				.setIcon( this.isStacked ? 'redo' : 'undo' )
+				.setTitle( this.isStacked ? 'Unstack' : 'Stack on the card to the left' );
+		};
+		updateStackButton();
 
 		moveLeftButton.on( 'click', this.onMove.bind( this, -1 ) );
 		moveRightButton.on( 'click', this.onMove.bind( this, 1 ) );
@@ -41,11 +43,14 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 		stackButton.on( 'change', ( isStacked ) => {
 			this.setStacked( isStacked );
 			this.cardList.updateStacks();
+			updateStackButton();
 		} );
 
 		const items = [];
+		// A separate row on touch screens, so that the buttons fit on the card
+		const moveItems = [];
 		if ( Cards.isMobile && ( location === 'hand' || isCurrentUser ) ) {
-			items.push( moveLeftButton );
+			moveItems.push( moveLeftButton );
 		}
 		if ( location !== 'played' ) {
 			if ( location === 'hand' ) {
@@ -70,7 +75,7 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 			if ( location === 'hand' ) {
 				// Touch screens have no drag and drop, see CardList for that
 				if ( Cards.isMobile ) {
-					items.push( stackButton );
+					moveItems.push( stackButton );
 				}
 				items.push( discardButton );
 			}
@@ -82,19 +87,17 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 			items.push( undoButton );
 		}
 		if ( Cards.isMobile && ( location === 'hand' || isCurrentUser ) ) {
-			items.push( moveRightButton );
+			moveItems.push( moveRightButton );
 		}
 
-		if ( items.length ) {
-			const buttons = new OO.ui.ButtonGroupWidget( {
-				items: items
-			} );
-
-			this.$element.append(
-				$( '<div>' ).addClass( 'card-buttons' ).append(
-					buttons.$element
-				)
-			);
+		const $buttons = $( '<div>' ).addClass( 'card-buttons' );
+		[ items, moveItems ].forEach( ( rowItems ) => {
+			if ( rowItems.length ) {
+				$buttons.append( new OO.ui.ButtonGroupWidget( { items: rowItems } ).$element );
+			}
+		} );
+		if ( $buttons.children().length ) {
+			this.$element.append( $buttons );
 		}
 	}
 
