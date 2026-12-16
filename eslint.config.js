@@ -8,11 +8,14 @@ module.exports = defineConfig( [
 	{
 		files: [ '**/*.js' ],
 		ignores: [ 'static/**' ],
-		extends: [ wikimedia( 'common', 'node', 'language/es2017' ) ]
+		extends: [ wikimedia( 'common', 'node' ) ],
+		languageOptions: {
+			ecmaVersion: 'latest'
+		}
 	},
 	{
 		files: [ 'static/**/*.js' ],
-		extends: [ wikimedia( 'client/es6', 'jquery' ) ],
+		extends: [ wikimedia( 'client', 'jquery' ) ],
 		languageOptions: {
 			globals: {
 				OO: 'readonly',

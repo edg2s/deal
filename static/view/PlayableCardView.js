@@ -23,7 +23,7 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 		const passButton = new OO.ui.ButtonWidget( { icon: 'userGroup', title: 'Pass to another player' } );
 		const discardButton = new OO.ui.ButtonWidget( { icon: 'trash', title: 'Discard', flags: [ 'destructive' ] } );
 		const undoButton = new OO.ui.ButtonWidget( { icon: 'downTriangle', title: 'Return to my hand' } );
-		this.isStacked = location === 'hand' && this.gameView.model.stackedCardIds.indexOf( this.model.id ) !== -1;
+		this.isStacked = location === 'hand' && this.gameView.model.stackedCardIds.includes( this.model.id );
 		const stackButton = new OO.ui.ToggleButtonWidget( {
 			icon: 'merge',
 			title: 'Stack on the card to the left',
@@ -155,8 +155,8 @@ Cards.PlayableCardView = class PlayableCardView extends OO.ui.Widget {
 		Object.keys( gameModel.users ).forEach( ( userId ) => {
 			const hand = gameModel.getHand( userId );
 			if (
-				hand.property.indexOf( cardModel.id ) === -1 &&
-				hand.money.indexOf( cardModel.id ) === -1
+				!hand.property.includes( cardModel.id ) &&
+				!hand.money.includes( cardModel.id )
 			) {
 				actions.push( { action: userId, label: gameModel.users[ userId ] } );
 			}

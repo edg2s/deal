@@ -163,9 +163,7 @@ Cards.GameView = class GameView extends OO.ui.Widget {
 		if ( type !== 'chat' ) {
 			message = message.replace(
 				/%card-([0-9]+)/,
-				function () {
-					return new Cards.CardModel( +arguments[ 1 ] ).title;
-				}
+				( match, cardId ) => new Cards.CardModel( +cardId ).title
 			);
 		}
 		this.$log.prepend(

@@ -11,9 +11,10 @@ Cards.CardList = class CardList extends OO.ui.Widget {
 		this.handDrag = null;
 
 		// Mixin constructors
-		OO.ui.mixin.DraggableGroupElement.call( this, Object.assign( {
-			$group: this.$element
-		}, config ) );
+		OO.ui.mixin.DraggableGroupElement.call( this, {
+			$group: this.$element,
+			...config
+		} );
 
 		this.on( 'reorder', () => this.updateStacks() );
 
